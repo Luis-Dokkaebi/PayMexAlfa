@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, Cpu, KeySquare, Network } from "lucide-react";
 import type { Startup } from "@/lib/startups-data";
 import { formatUsdCompact } from "@/lib/format";
@@ -48,8 +49,25 @@ export function Hero({ startups }: HeroProps) {
   ];
 
   return (
-    <section id="top" className="grid-bg relative border-b border-line">
-      <div className="mx-auto max-w-7xl px-6 pb-20 pt-16 md:pt-24">
+    <section id="top" className="grid-bg relative overflow-hidden border-b border-line">
+      <Image
+        src="/brand/paymex-mark-white.png"
+        alt=""
+        aria-hidden
+        width={512}
+        height={689}
+        priority
+        className="pointer-events-none absolute -right-10 top-16 hidden w-[340px] opacity-[0.07] lg:block xl:right-16"
+      />
+      <div className="relative mx-auto max-w-7xl px-6 pb-20 pt-16 md:pt-24">
+        <Image
+          src="/brand/paymex-mark-white.png"
+          alt="Paymex BTC"
+          width={512}
+          height={689}
+          priority
+          className="mb-8 h-16 w-auto"
+        />
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-amber">
           Documento privado · Para el CEO y el Head of Quant de BitInvestment.io
         </p>

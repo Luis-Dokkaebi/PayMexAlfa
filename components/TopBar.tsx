@@ -1,4 +1,4 @@
-import { Activity } from "lucide-react";
+import Image from "next/image";
 
 const NAV_LINKS = [
   { href: "#playbook", label: "Playbook" },
@@ -23,9 +23,18 @@ export function TopBar() {
   return (
     <div className="sticky top-0 z-40 border-b border-line bg-bg/95 backdrop-blur">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-3">
-        <a href="#top" className="flex items-center gap-2 font-mono text-sm font-semibold tracking-widest text-ink">
-          <Activity className="h-4 w-4 text-amber" aria-hidden />
-          PAY MEX <span className="text-amber">ALFA</span>
+        <a href="#top" className="flex items-center gap-3" aria-label="Paymex BTC · Alfa, ir al inicio">
+          <Image
+            src="/brand/paymex-btc-wordmark-white.png"
+            alt="Paymex BTC"
+            width={1200}
+            height={169}
+            priority
+            className="h-5 w-auto"
+          />
+          <span className="border border-amber px-1.5 py-0.5 font-mono text-[10px] font-semibold tracking-[0.25em] text-amber">
+            ALFA
+          </span>
         </a>
         <nav aria-label="Secciones" className="hidden gap-5 lg:flex">
           {NAV_LINKS.map((link) => (
