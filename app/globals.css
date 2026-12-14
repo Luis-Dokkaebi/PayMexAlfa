@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #07090c;
+  --color-panel: #0d1117;
+  --color-panel-2: #121821;
+  --color-line: #1f2a37;
+  --color-ink: #e6edf3;
+  --color-muted: #8b98a8;
+  --color-amber: #ffb000;
+  --color-green: #22c55e;
+  --color-red: #f05252;
+  --color-cyan: #38bdf8;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-bg);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+  input[type="range"] {
+    accent-color: var(--color-amber);
+  }
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(31, 42, 55, 0.45) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(31, 42, 55, 0.45) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ticker-track {
+  animation: ticker 60s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-track { animation: none; }
+}

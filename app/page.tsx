@@ -1,0 +1,31 @@
+import { DealBuilder } from "@/components/DealBuilder";
+import { Footer } from "@/components/Footer";
+import { Hero } from "@/components/Hero";
+import { LatencySimulator } from "@/components/LatencySimulator";
+import { PilotSelectionProvider } from "@/components/PilotSelection";
+import { Playbook } from "@/components/Playbook";
+import { StartupCatalog } from "@/components/StartupCatalog";
+import { TopBar } from "@/components/TopBar";
+import { ZeroCustody } from "@/components/ZeroCustody";
+import { getStartupCatalog } from "@/lib/startups";
+
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const { startups, source } = await getStartupCatalog();
+
+  return (
+    <PilotSelectionProvider>
+      <TopBar />
+      <main>
+        <Hero startups={startups} />
+        <Playbook />
+        <LatencySimulator />
+        <StartupCatalog startups={startups} source={source} />
+        <ZeroCustody />
+        <DealBuilder startups={startups} />
+      </main>
+      <Footer />
+    </PilotSelectionProvider>
+  );
+}
