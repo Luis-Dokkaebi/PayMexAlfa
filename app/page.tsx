@@ -8,6 +8,7 @@ import { StartupCatalog } from "@/components/StartupCatalog";
 import { TopBar } from "@/components/TopBar";
 import { ZeroCustody } from "@/components/ZeroCustody";
 import { getStartupCatalog } from "@/lib/startups";
+import { OrquestacionN4 } from "@/components/OrquestacionN4";
 
 export const revalidate = 300;
 
@@ -18,6 +19,7 @@ export default async function HomePage() {
     <PilotSelectionProvider>
       <TopBar />
       <main>
+        <OrquestacionN4 sitio="Pay Mex Alfa" modulo="Pilotos con startups y custodia cero" />
         <Hero startups={startups} />
         <Playbook />
         <LatencySimulator />
