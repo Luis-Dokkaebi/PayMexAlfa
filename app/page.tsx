@@ -9,6 +9,7 @@ import { TopBar } from "@/components/TopBar";
 import { ZeroCustody } from "@/components/ZeroCustody";
 import { getStartupCatalog } from "@/lib/startups";
 import { OrquestacionN4 } from "@/components/OrquestacionN4";
+import { DualidadN4 } from "@/components/DualidadN4";
 import { VentureN4 } from "@/components/VentureN4";
 
 export const revalidate = 300;
@@ -22,6 +23,7 @@ export default async function HomePage() {
       <main>
         <VentureN4 venture="08" />
         <OrquestacionN4 sitio="Pay Mex Alfa" modulo="Pilotos con startups y custodia cero" />
+        <DualidadN4 sitio="Pay Mex Alfa" modulo="Pilotos con startups y custodia cero" />
         <Hero startups={startups} />
         <Playbook />
         <LatencySimulator />
